@@ -1,0 +1,135 @@
+
+.cyber-page {
+  min-height: 100vh;
+  background: #090914;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+  padding: 60px 20px;
+}
+
+.cyber-header,
+.cyber-section,
+.cyber-footer {
+  max-width: 850px;
+  margin: 0 auto 60px;
+}
+
+.cyber-header {
+  padding: 45px 0;
+  border-bottom: 1px solid #292044;
+}
+
+.cyber-tag {
+  color: #c084fc;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.cyber-header h1 {
+  color: #e879f9;
+  font-size: 48px;
+  margin: 25px 0;
+  text-shadow: 0 0 18px #a855f7;
+}
+
+.cyber-header p,
+.cyber-project p {
+  color: #cbd5e1;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.cyber-section h2 {
+  color: #c084fc;
+  font-size: 25px;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+
+.cyber-skill-group {
+  margin-bottom: 30px;
+}
+
+.cyber-skill-group h3 {
+  color: #e879f9;
+  text-transform: uppercase;
+  font-size: 15px;
+}
+
+.cyber-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.cyber-skills span {
+  background: #1c1530;
+  color: #e9d5ff;
+  border: 1px solid #9333ea;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.cyber-project {
+  background: #121225;
+  border: 1px solid #6b21a8;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.12);
+}
+
+.cyber-project h3 {
+  color: #f0abfc;
+  font-size: 22px;
+}
+
+.cyber-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.cyber-links a {
+  color: #e879f9;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.cyber-links a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px #d946ef;
+}
+
+.cyber-footer {
+  border-top: 1px solid #292044;
+  padding-top: 25px;
+  text-align: center;
+  color: #a78bfa;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+  .cyber-page {
+    padding: 35px 18px;
+  }
+
+  .cyber-header h1 {
+    font-size: 34px;
+  }
+}
+.pro-badge {
+  display: inline-block;
+  background: #e879f9;
+  color: #090914;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 8px 0;
+  box-shadow: 0 0 12px #e879f9;
+}
