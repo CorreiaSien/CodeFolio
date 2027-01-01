@@ -8,6 +8,12 @@ import './App.css'
 
 function App() {
   const [message, setMessage] = useState("");
+  const [loginEmail, setLoginEmail] = useState("");
+const [loginPassword, setLoginPassword] = useState("");
+const [loginMessage, setLoginMessage] = useState("");
+const [isLoggedIn, setIsLoggedIn] = useState(
+  Boolean(localStorage.getItem("token"))
+);
   const [previewUser, setPreviewUser] = useState({
   name: "",
   bio: "",
@@ -22,7 +28,38 @@ function App() {
   projects: [],
   templateId: "minimalist"
 });
+const handleLogin = async (event) => {
+  event.preventDefault();
 
+  try {
+    const response = await fetch(
+      "https://codefolio-backend-28ey.onrender.com/api/users/login",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: loginEmail,
+          password: loginPassword
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Login failed");
+    }
+
+    localStorage.setItem("token", result.token);
+    setIsLoggedIn(true);
+    setLoginMessage("Login successful!");
+
+  } catch (error) {
+    setLoginMessage(error.message);
+  }
+};
 
 const handleSave = async (event) => {
   event.preventDefault();
@@ -63,7 +100,7 @@ const handleSave = async (event) => {
   };
 
   try {
-    const response = await fetch("http://codefolio-backend-28ey.onrender.com/api/portfolio/save", {
+    const response = await fetch("https://codefolio-backend-28ey.onrender.com/api/portfolio/save", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -341,7 +378,39 @@ const handlePreviewChange = (event) => {
   <span className="tag">CREATE YOUR PORTFOLIO</span>
   <h2>Build Your Developer Profile</h2>
   <p>Enter your details to create your professional portfolio.</p>
+{!isLoggedIn ? (
+  <div className="login-section">
+    <h3>Login to CodeFolio</h3>
 
+    <form onSubmit={handleLogin}>
+      <label>Email</label>
+      <input
+        type="email"
+        value={loginEmail}
+        onChange={(e) => setLoginEmail(e.target.value)}
+        placeholder="Enter your email"
+        required
+      />
+
+      <label>Password</label>
+      <input
+        type="password"
+        value={loginPassword}
+        onChange={(e) => setLoginPassword(e.target.value)}
+        placeholder="Enter your password"
+        required
+      />
+
+      <button type="submit" className="primary-button">
+        Login
+      </button>
+
+      <p>{loginMessage}</p>
+    </form>
+  </div>
+) : (
+  <p>You are logged in! You can now save your portfolio.</p>
+)}
   <form
   className="builder-form"
   onSubmit={handleSave}
