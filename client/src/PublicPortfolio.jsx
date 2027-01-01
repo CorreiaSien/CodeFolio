@@ -12,7 +12,7 @@ function PublicPortfolio() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/portfolio/${username}`)
+    fetch(`http://codefolio-backend-28ey.onrender.com/api/portfolio/${username}`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Portfolio not found");
