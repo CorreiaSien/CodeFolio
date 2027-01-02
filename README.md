@@ -44,3 +44,17 @@ B.Sc. Information Technology
 **CodeFolio – Build. Showcase. Grow.**
 
 **CodeFolio – Build. Showcase. Grow.**
+
+## Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Portfolio Dashboard
+![Portfolio Dashboard](screenshots/portfolio.png)
+
+### Minimalist Template
+![Minimalist Template](screenshots/minimalist.png)
+
+### Cyberpunk Template
+![Cyberpunk Template](screenshots/cyberpunk.png)
