@@ -128,3 +128,41 @@
   letter-spacing: 1px;
   margin: 8px 0;
 }
+
+.minimalist-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 500px;
+  margin-top: 20px;
+}
+
+.minimalist-section form input,
+.minimalist-section form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.minimalist-section form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.minimalist-section form button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.minimalist-section form button:hover {
+  opacity: 0.85;
+}

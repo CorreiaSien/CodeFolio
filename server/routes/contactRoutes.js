@@ -1,7 +1,9 @@
 
 const express = require("express");
 const router = express.Router();
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 router.post("/send", async (req, res) => {
   try {
@@ -13,23 +15,21 @@ router.post("/send", async (req, res) => {
       });
     }
 
-    const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-      }
-    });
-
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: process.env.EMAIL_USER,
+    const result = await resend.emails.send({
+      from: "CodeFolio <onboarding@resend.dev>",
+      to: [process.env.EMAIL_USER],
       replyTo: email,
       subject: `CodeFolio Contact Message from ${name}`,
       text: message
     });
+
+    if (result.error) {
+      console.error("Resend Error:", result.error);
+
+      return res.status(500).json({
+        message: "Unable to send message."
+      });
+    }
 
     res.status(200).json({
       message: "Message sent successfully!"

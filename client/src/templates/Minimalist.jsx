@@ -83,6 +83,71 @@ function Minimalist({ user }) {
         ))}
       </section>
 
+<section className="minimalist-section">
+  <h2>Contact Me</h2>
+
+  <form
+    onSubmit={async (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(event.currentTarget);
+
+      try {
+        const response = await fetch(
+          "https://codefolio-backend-28ey.onrender.com/api/contact/send",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              name: formData.get("name"),
+              email: formData.get("email"),
+              message: formData.get("message")
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Unable to send message.");
+        }
+
+        alert("Message sent successfully!");
+        event.currentTarget.reset();
+
+      } catch (error) {
+        alert(error.message);
+      }
+    }}
+  >
+    <input
+      type="text"
+      name="name"
+      placeholder="Your Name"
+      required
+    />
+
+    <input
+      type="email"
+      name="email"
+      placeholder="Your Email"
+      required
+    />
+
+    <textarea
+      name="message"
+      placeholder="Your Message"
+      required
+    />
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+
+
       <footer className="minimalist-footer">
         <p>Built with CodeFolio</p>
       </footer>
